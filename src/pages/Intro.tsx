@@ -19,6 +19,7 @@ const Intro = () => {
                 loop
                 muted
                 playsInline
+                onCanPlayThrough={()=>console.log(true)}
             />
 
             {/* 2. Sophisticated Vignette Overlay */}
