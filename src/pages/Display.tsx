@@ -94,7 +94,7 @@ const ContactForm = () => {
     );
 };
 
-const PanelA = () => {
+const PanelA = ({onCanPlayThrough}: {onCanPlayThrough: () => void}) => {
     return (
         <div className='bg-neutral-950 h-full relative overflow-hidden w-full'>
             <motion.video
@@ -104,6 +104,7 @@ const PanelA = () => {
                 className="absolute top-0 left-0 h-full w-full object-cover opacity-40"
                 src={waterfall}
                 autoPlay loop muted playsInline
+                onCanPlayThrough={onCanPlayThrough}
             />
 
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
@@ -155,7 +156,7 @@ interface Specie {
     scientificName: string;
 }
 
-const PanelB = () => {
+const PanelB = ({onCanPlayThrough}: {onCanPlayThrough: () => void}) => {
     const [species] = useState<Specie[]>([
         {
             name: 'Saw Shark',
@@ -209,6 +210,7 @@ const PanelB = () => {
                 className="absolute top-0 left-0 h-full w-full object-cover opacity-40"
                 src={deepSea}
                 autoPlay loop muted playsInline
+                onCanPlayThrough={onCanPlayThrough}
             />
 
             {/* Enhanced gradient overlays */}
@@ -269,14 +271,12 @@ const PanelB = () => {
                                         loop
                                         muted
                                         playsInline
+                                        onCanPlayThrough={onCanPlayThrough}
                                         className='object-cover w-full h-full mix-blend-screen'
                                         style={{
                                             filter: 'brightness(1.1) contrast(1.2)'
                                         }}
                                     />
-
-                                    {/* Bottom fade */}
-                                    {/* <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent pointer-events-none" /> */}
                                 </div>
                             </div>
 
@@ -382,7 +382,7 @@ const PanelB = () => {
     );
 };
 
-const PanelC = () => {
+const PanelC = ({onCanPlayThrough}: {onCanPlayThrough: () => void}) => {
     const [random, setRandom] = useState(0.765);
 
     useEffect(() => {
@@ -413,6 +413,7 @@ const PanelC = () => {
                     loop
                     muted
                     playsInline
+                    onCanPlayThrough={onCanPlayThrough}
                 />
             </motion.div>
 
@@ -516,7 +517,7 @@ const PanelC = () => {
     )
 }
 
-const PanelD = () => {
+const PanelD = ({onCanPlayThrough}: {onCanPlayThrough: () => void}) => {
     const [currentTime, setCurrentTime] = useState(new Date());
     const [glitchActive, setGlitchActive] = useState(false);
 
@@ -572,6 +573,7 @@ const PanelD = () => {
                 loop
                 muted
                 playsInline
+                onCanPlayThrough={onCanPlayThrough}
             />
 
             {/* Scanline Effect */}
@@ -941,7 +943,7 @@ const ProgressGuide = ({ currentIndex, total, onNext, onPrev }: ProgressGuidePro
 
 const panels = [PanelD, PanelA, PanelB, PanelC, ClosePanel]
 
-const Display = () => {
+const Display = ({onCanPlayThrough}: {onCanPlayThrough: () => void}) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const isTransitioning = useRef(false);
 
@@ -1026,10 +1028,10 @@ const Display = () => {
                 animate={{ y: `-${activeIndex * 100}%` }}
                 transition={{ duration: 0.8, ease: [0.45, 0, 0.55, 1] }}
             >
-                <section className="h-dvh w-screen shrink-0"><PanelA /></section>
-                <section className="h-dvh w-screen shrink-0"><PanelC /></section>
-                <section className="h-dvh w-screen shrink-0"><PanelD /></section>
-                <section className="h-dvh w-screen shrink-0"><PanelB /></section>
+                <section className="h-dvh w-screen shrink-0"><PanelA onCanPlayThrough={onCanPlayThrough} /></section>
+                <section className="h-dvh w-screen shrink-0"><PanelC onCanPlayThrough={onCanPlayThrough} /></section>
+                <section className="h-dvh w-screen shrink-0"><PanelD onCanPlayThrough={onCanPlayThrough} /></section>
+                <section className="h-dvh w-screen shrink-0"><PanelB onCanPlayThrough={onCanPlayThrough} /></section>
                 <section className="h-dvh w-screen shrink-0"><ClosePanel /></section>
             </motion.div>
 
