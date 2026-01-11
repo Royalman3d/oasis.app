@@ -1,4 +1,3 @@
-
 import videoBg from '../assets/videos/intro-vid.mp4'
 import {OrbitLoader as Loader} from '../../component/Loader'
 import { motion } from 'framer-motion';
