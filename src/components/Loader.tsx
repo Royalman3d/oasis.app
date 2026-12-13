@@ -124,7 +124,7 @@ export const BarLoader = () => {
                 {[...Array(4)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="h-3 w-[2px] bg-sky-400"
+                        className="h-3 w-0.5 bg-sky-400"
                         animate={{
                             height: [4, 12, 4],
                             opacity: [0.3, 1, 0.3]

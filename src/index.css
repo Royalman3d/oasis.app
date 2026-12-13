@@ -1,12 +1,19 @@
 @import "tailwindcss";
 
-.video-bg {
-  animation: loop-fade 10s infinite;
+@layer components {
+  .video-bg {
+    @apply absolute top-0 left-0 w-full h-full object-cover;
+    animation: loop-fade 10s infinite;
+  }
+
+  .font-head {
+    font-family: 'Oswald', sans-serif;
+  }
 }
 
 @keyframes loop-fade {
-  0% { opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
   100% { opacity: 0; }
 }

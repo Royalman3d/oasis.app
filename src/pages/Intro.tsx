@@ -1,5 +1,4 @@
-import videoBg from '../assets/videos/intro-vid.mp4'
-import {OrbitLoader as Loader} from '../../component/Loader'
+import {OrbitLoader as Loader} from '../components/Loader'
 import { motion } from 'framer-motion';
 
 const Intro = () => {
@@ -13,7 +12,8 @@ const Intro = () => {
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 2.5, ease: "easeOut" }}
                 className="absolute inset-0 h-full w-full object-cover"
-                src={videoBg}
+                src={"https://res.cloudinary.com/dcyvdveuv/video/upload/v1796800215/intro-vid_aqxozk.mp4"}
+                poster="https://res.cloudinary.com/dcyvdveuv/image/upload/v1796800660/poster_n6jrdy.jpg"
                 autoPlay
                 loop
                 muted
